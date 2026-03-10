@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MAISON — Modern Clothing</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="tagline">New Collection 2025</span>
+      </div>
+      <div class="logo">MAISON</div>
+      <nav class="header-right">
+        <a href="#">Shop</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-sub">Curated Essentials</p>
+      <h1>Dressed for<br/><em>every moment.</em></h1>
+      <a href="#shop" class="btn-hero">Explore Collection</a>
+    </div>
+    <div class="hero-badge">SS'25</div>
+  </section>
+
+  <!-- SHOP SECTION -->
+  <section class="shop" id="shop">
+    <div class="section-header">
+      <h2>The Collection</h2>
+      <p>Timeless pieces, thoughtfully made.</p>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </section>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <p>No products available yet. Check back soon.</p>
+  </div>
+
+  <!-- PURCHASE MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3>Complete Your Order</h3>
+      <p class="modal-sub">Fill in your details below to place your order.</p>
+      <form id="purchaseForm" action="https://formspree.io/f/xpqywbqo" method="POST">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="customerName" id="customerName" placeholder="Jane Doe" required />
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" name="email" id="customerEmail" placeholder="jane@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Product</label>
+          <input type="text" name="product" id="orderProduct" readonly />
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="text" name="price" id="orderPrice" readonly />
+        </div>
+        <button type="submit" class="btn-submit">Place Order</button>
+      </form>
+      <div class="success-msg" id="successMsg">
+        <div class="success-icon">✓</div>
+        <h4>Order Submitted Successfully</h4>
+        <p>We'll be in touch shortly at your email address.</p>
+        <button class="btn-close-success" id="closeSuccess">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">MAISON</div>
+      <p>© 2025 Maison Clothing. All rights reserved.</p>
+      <p class="footer-note">Demo store — built for presentation purposes.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

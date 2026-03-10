@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel — MAISON</title>
+  <link rel="stylesheet" href="admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- PASSWORD GATE -->
+  <div class="gate" id="gate">
+    <div class="gate-box">
+      <div class="gate-logo">MAISON</div>
+      <h2>Admin Access</h2>
+      <p>Enter your password to continue.</p>
+      <div class="gate-form">
+        <input
+          type="password"
+          id="passwordInput"
+          placeholder="Password"
+          autocomplete="off"
+        />
+        <button id="loginBtn">Enter</button>
+      </div>
+      <div class="gate-error" id="gateError">Access Denied</div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL (hidden until authenticated) -->
+  <div class="admin-wrap" id="adminWrap" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">MAISON</div>
+      <div class="sidebar-label">Admin Panel</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-tab="products">
+          <span class="nav-icon">▤</span> Products
+        </a>
+        <a href="#" class="nav-item" data-tab="add">
+          <span class="nav-icon">＋</span> Add Product
+        </a>
+      </nav>
+      <button class="btn-logout" id="logoutBtn">Log Out</button>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+      <!-- TOP BAR -->
+      <div class="topbar">
+        <div>
+          <h1 id="tabTitle">All Products</h1>
+          <p id="tabSub">Manage your store inventory.</p>
+        </div>
+        <a href="index.html" class="btn-view-store" target="_blank">
+          View Store ↗
+        </a>
+      </div>
+
+      <!-- TAB: PRODUCTS LIST -->
+      <div class="tab-content" id="tab-products">
+        <div class="product-table-wrap">
+          <table class="product-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody">
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+          <div class="no-products" id="noProducts" style="display:none;">
+            No products found. Add your first product.
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: ADD / EDIT PRODUCT -->
+      <div class="tab-content" id="tab-add" style="display:none;">
+        <div class="form-card">
+          <h3 id="formTitle">Add New Product</h3>
+          <p class="form-desc">Fill in the details below to add a product to your store.</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Product Name</label>
+              <input type="text" id="fieldName" placeholder="e.g. Linen Overshirt" />
+            </div>
+            <div class="form-group">
+              <label>Price ($)</label>
+              <input type="number" id="fieldPrice" placeholder="e.g. 89.00" min="0" step="0.01" />
+            </div>
+            <div class="form-group full">
+              <label>Image URL</label>
+              <input type="text" id="fieldImage" placeholder="https://images.unsplash.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Stock Quantity</label>
+              <input type="number" id="fieldStock" placeholder="e.g. 10" min="0" />
+            </div>
+          </div>
+
+          <!-- Image Preview -->
+          <div class="img-preview-wrap" id="imgPreviewWrap" style="display:none;">
+            <p class="preview-label">Image Preview</p>
+            <img id="imgPreview" src="" alt="Preview" />
+          </div>
+
+          <div class="form-actions">
+            <button class="btn-save" id="saveProductBtn">Save Product</button>
+            <button class="btn-cancel" id="cancelEditBtn" style="display:none;">Cancel Edit</button>
+          </div>
+
+          <div class="form-feedback" id="formFeedback"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="confirm-modal">
+      <h4>Delete Product?</h4>
+      <p>This action cannot be undone. The product will be permanently removed from your store.</p>
+      <div class="confirm-actions">
+        <button class="btn-confirm-delete" id="confirmDeleteBtn">Yes, Delete</button>
+        <button class="btn-cancel-delete" id="cancelDeleteBtn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
